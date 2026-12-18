@@ -1,6 +1,6 @@
 <?php
 /**
- * HUP Admin UI 1.4.0: sección «Otros plugins HUP».
+ * HUP Admin UI 1.5.0: grilla «Otros plugins HUP» de la sección «Más de HUP».
  *
  * La lista de plugins vive solo aquí: para sumar uno, se agrega una entrada y
  * se copia hup-ui/ a cada plugin. El archivo devuelve una función anónima y no

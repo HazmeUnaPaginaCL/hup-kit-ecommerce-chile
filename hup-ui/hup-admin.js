@@ -1,4 +1,4 @@
-/* HUP Admin UI 1.4.0 — comportamientos mínimos. Sin dependencias. */
+/* HUP Admin UI 1.5.0 — comportamientos mínimos. Sin dependencias. */
 (function () {
   'use strict';
   var doc = document;

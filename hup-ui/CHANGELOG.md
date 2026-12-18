@@ -5,6 +5,15 @@ Versionado semántico. Cada plugin copia `hup-ui/` y anota aquí qué versión u
 - **Menor** (1.1.0): componente nuevo, sin romper nada.
 - **Parche** (1.0.1): ajuste visual en tokens o CSS.
 
+## 1.5.0 — 18/12/2026
+Pro visible en el panel y tarjeta «Free vs Pro». No cambia el markup existente. **Al copiar a cada plugin hay un cambio de texto:** la sección «Otros plugins HUP» pasa a llamarse **«Más de HUP»**.
+- **Sección «Más de HUP»** (antes «Otros plugins HUP»): misma posición e ícono. Arriba la tarjeta Free vs Pro (si el plugin tiene Pro) y debajo `<div class="hup-group-label">Otros plugins HUP</div>` con la grilla de siempre. Sin pestañas.
+- **`free-vs-pro.php`** (nuevo): imprime la tarjeta «Free vs Pro» desde una lista de filas (`true`, `false` o texto). Sin Pro termina con «Ver versión Pro»; con Pro muestra un aviso y la columna Pro dice «Incluido». Sin filas no imprime nada. Como `otros-plugins.php`, devuelve una función anónima: no choca entre plugins.
+- **Reglas «Plugins con Pro»** en CLAUDE.md: header «HUP - Nombre Pro» con insignias PRO y de licencia, `.hup-nav__pro` en las secciones del Pro, la tarjeta y el markup fijo del «PRO» naranja en el menú de WordPress (`.hup-wp-menu-pro`).
+- CSS: `.hup-nav__pro`, `.hup-fvp__table`, `.hup-fvp__pro`, `.hup-fvp__yes`, `.hup-fvp__no`.
+- Ícono de la sección Licencia: `lock`.
+- Catálogo: categoría «Agregados 1.5.0» y regla `.screen-reader-text` solo para el catálogo.
+
 ## 1.4.0 — 26/11/2026
 Sale primero con HUP - Sincroniza productos en planillas 1.1.0; después, Campos SEO 1.2.0, Kit 1.4.0 e Indicadores 1.3.0. No cambia el markup existente: basta con copiar `hup-ui/` y subir la versión del enqueue.
 - **Listas desplegables con flecha.** `.hup-select` dibuja su propia flecha (antes `background: #fff` borraba la de WordPress y parecían campos de texto). Deshabilitados con fondo gris.

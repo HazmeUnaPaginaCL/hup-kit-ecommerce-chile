@@ -44,9 +44,10 @@ eslint.config.js
 # Documentación de desarrollo
 docs
 
-# Sistema de diseño HUP: solo se distribuyen tokens.css, hup-admin.css,
-# hup-admin.js e index.php. El catálogo y las notas son de desarrollo.
+# Sistema de diseño HUP: solo se distribuyen tokens.css, hup-admin.css, hup-admin.js,
+# index.php, otros-plugins.php y free-vs-pro.php. El catálogo, la plantilla y las notas son de desarrollo.
 hup-ui/componentes.html
 hup-ui/README.md
 hup-ui/CHANGELOG.md
+hup-ui/plantilla
 .diseno-plugin

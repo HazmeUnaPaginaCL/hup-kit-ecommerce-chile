@@ -23,13 +23,15 @@
   .hc-demo { margin: 20px 24px; border: 0; border-radius: 0; background: transparent; overflow: visible; }
   .hc-demo.hup-app { margin: 20px 24px; }
   .hc-pad { padding: 24px; background: var(--hup-bg); border-radius: 12px; }
+  /* En el admin la pone WordPress; aquí solo para que el catálogo se vea igual. */
+  .screen-reader-text { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
   .hc-code { margin: 0; padding: 16px 24px; background: #161b26; color: #cdd6f4; font: 12px/1.55 ui-monospace, Menlo, Consolas, monospace; overflow: auto; max-height: 360px; white-space: pre; }
 </style>
 </head>
 <body>
 <div class="hc-wrap">
   <h1>HUP Admin UI · Componentes</h1>
-  <p>HTML exacto de cada componente. El bloque oscuro bajo cada ejemplo es el código a copiar (se genera del propio ejemplo). Versión 1.4.0.</p>
+  <p>HTML exacto de cada componente. El bloque oscuro bajo cada ejemplo es el código a copiar (se genera del propio ejemplo). Versión 1.5.0.</p>
   <nav class="hc-toc" id="toc"></nav>
 
   <!-- ============ ESTRUCTURA ============ -->
@@ -56,7 +58,7 @@
         <li><a class="hup-nav__item" href="#"><span class="dashicons dashicons-database"></span>Caché</a></li>
         <li><a class="hup-nav__item" href="#"><span class="dashicons dashicons-book"></span>Guía</a></li>
         <li class="hup-nav__sep" role="separator"></li>
-        <li><a class="hup-nav__item" href="#"><span class="dashicons dashicons-admin-plugins"></span>Otros plugins HUP</a></li>
+        <li><a class="hup-nav__item" href="#"><span class="dashicons dashicons-admin-plugins"></span>Más de HUP</a></li>
       </ul>
       <div class="hup-nav__footer">Hecho por <a href="https://hazmeunapagina.cl" target="_blank" rel="noopener noreferrer"><strong>HUP</strong></a> <span aria-hidden="true">💻</span><br>Desde Quilpué para <a href="https://wordpress.org/plugins/search/hup/" target="_blank" rel="noopener noreferrer"><strong>WordPress</strong></a></div>
     </nav>
@@ -661,6 +663,119 @@
 <button type="button" class="hup-btn hup-btn--secondary" onclick="HUP.toast('La importación terminó con 3 errores. Revisa el historial para ver cada fila.', 'error', { duration: 0 })">Toast que se queda</button>
 <label class="hup-label" for="sel-demo" style="padding:0">Frecuencia</label>
 <select class="hup-select" id="sel-demo" style="max-width:220px"><option>Cada hora</option><option>Dos veces al día</option><option>Una vez al día</option></select>
+    </div></div>
+  </section>
+
+  <!-- ============ 1.5.0 ============ -->
+  <div class="hc-cat" id="v150">Agregados 1.5.0</div>
+
+  <section class="hc-item">
+    <header><h3>Header y menú con el Pro activo</h3><code>.hup-header__title + Pro · .hup-badge--pro · .hup-nav__pro · Más de HUP</code></header>
+    <p class="hc-note">Con el Pro activo el nombre pasa a «HUP - Nombre Pro», con insignia PRO y estado de la licencia. Las secciones que agrega el Pro llevan <code>.hup-nav__pro</code>. La última sección es «Más de HUP».</p>
+    <div class="hc-demo" data-raw>
+<div class="hup-app" style="--hup-plugin:#7c3aed;margin:0">
+  <header class="hup-header">
+    <div class="hup-header__icon"><span class="dashicons dashicons-welcome-write-blog" aria-hidden="true"></span></div>
+    <div class="hup-header__text">
+      <h2 class="hup-header__title">HUP - Mi Plugin Pro <span class="hup-badge hup-badge--version">v1.0.0</span> <span class="hup-badge hup-badge--pro">PRO</span> <span class="hup-badge hup-badge--success hup-badge--dot">Licencia activa</span></h2>
+      <p class="hup-header__desc">Todo lo del gratuito más generación masiva y páginas.</p>
+    </div>
+    <div class="hup-header__support"><span class="dashicons dashicons-email-alt" aria-hidden="true"></span>¿Dudas o soporte? <a href="mailto:contacto@hazmeunapagina.cl">contacto@hazmeunapagina.cl</a></div>
+  </header>
+  <div class="hup-layout" style="min-height:300px">
+    <nav class="hup-nav">
+      <ul class="hup-nav__list">
+        <li><a class="hup-nav__item" href="#"><span class="dashicons dashicons-dashboard" aria-hidden="true"></span>Dashboard</a></li>
+        <li><a class="hup-nav__item" href="#"><span class="dashicons dashicons-admin-page" aria-hidden="true"></span>Páginas<span class="hup-nav__pro">PRO</span></a></li>
+        <li><a class="hup-nav__item" href="#"><span class="dashicons dashicons-admin-settings" aria-hidden="true"></span>Configuración</a></li>
+        <li><a class="hup-nav__item" href="#"><span class="dashicons dashicons-lock" aria-hidden="true"></span>Licencia<span class="hup-nav__pro">PRO</span></a></li>
+        <li class="hup-nav__sep" role="separator"></li>
+        <li><a class="hup-nav__item is-active" href="#"><span class="dashicons dashicons-admin-plugins" aria-hidden="true"></span>Más de HUP</a></li>
+      </ul>
+      <div class="hup-nav__footer">Hecho por <a href="https://hazmeunapagina.cl" target="_blank" rel="noopener noreferrer"><strong>HUP</strong></a> <span aria-hidden="true">💻</span><br>Desde Quilpué para <a href="https://wordpress.org/plugins/search/hup/" target="_blank" rel="noopener noreferrer"><strong>WordPress</strong></a></div>
+    </nav>
+    <main class="hup-main">
+      <div class="hup-page-head"><h2>Más de HUP</h2><p>Lo que suma el Pro y otros plugins gratuitos de HUP.</p></div>
+      <!-- free-vs-pro.php y otros-plugins.php -->
+    </main>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <section class="hc-item">
+    <header><h3>Más de HUP sin el Pro</h3><code>free-vs-pro.php · .hup-fvp · .hup-group-label · otros-plugins.php</code></header>
+    <p class="hc-note">No se escribe a mano: la tarjeta la imprime <code>hup-ui/free-vs-pro.php</code> y la grilla <code>hup-ui/otros-plugins.php</code> (ver CLAUDE.md). En plugins sin Pro solo va el título chico y la grilla.</p>
+    <div class="hc-demo hup-app"><div class="hc-pad hup-stack">
+<div class="hup-page-head"><h2>Más de HUP</h2><p>Lo que suma el Pro y otros plugins gratuitos de HUP.</p></div>
+<section class="hup-card hup-fvp">
+<div class="hup-card__head"><h3 class="hup-card__title">Free vs Pro</h3></div>
+<div class="hup-card__body">
+<div class="hup-table-wrap"><table class="hup-table hup-fvp__table">
+<thead><tr><th scope="col">Función</th><th scope="col">Free</th><th scope="col" class="hup-fvp__pro">Pro</th></tr></thead>
+<tbody>
+<tr><th scope="row">Generar SEO de un producto a la vez</th><td><span class="hup-fvp__yes"><span class="dashicons dashicons-yes" aria-hidden="true"></span><span class="screen-reader-text">Incluido</span></span></td><td class="hup-fvp__pro"><span class="hup-fvp__yes"><span class="dashicons dashicons-yes" aria-hidden="true"></span><span class="screen-reader-text">Incluido</span></span></td></tr>
+<tr><th scope="row">Generar SEO de muchos productos de una vez</th><td><span class="hup-fvp__no" aria-hidden="true">—</span><span class="screen-reader-text">No incluido</span></td><td class="hup-fvp__pro"><span class="hup-fvp__yes"><span class="dashicons dashicons-yes" aria-hidden="true"></span><span class="screen-reader-text">Incluido</span></span></td></tr>
+<tr><th scope="row">Campos que se generan</th><td>Todos</td><td class="hup-fvp__pro">Los que elijas</td></tr>
+<tr><th scope="row">Páginas además de productos y entradas</th><td><span class="hup-fvp__no" aria-hidden="true">—</span><span class="screen-reader-text">No incluido</span></td><td class="hup-fvp__pro"><span class="hup-fvp__yes"><span class="dashicons dashicons-yes" aria-hidden="true"></span><span class="screen-reader-text">Incluido</span></span></td></tr>
+</tbody>
+</table></div>
+</div>
+<div class="hup-card__foot"><a class="hup-btn" href="https://hazmeunapagina.cl/" target="_blank" rel="noopener noreferrer">Ver versión Pro<span class="screen-reader-text"> (se abre en una pestaña nueva)</span></a></div>
+</section>
+<div class="hup-group-label">Otros plugins HUP</div>
+<ul class="hup-plugins">
+  <li>
+    <article class="hup-plugin">
+      <div class="hup-plugin__icon" style="--hup-plugin:#0039a6"><span class="dashicons dashicons-cart" aria-hidden="true"></span></div>
+      <div class="hup-plugin__text">
+        <h3 class="hup-plugin__name">HUP - Kit Ecommerce Chile <span class="hup-badge hup-badge--success hup-badge--dot">Instalado</span></h3>
+        <p class="hup-plugin__desc">Regiones, comunas, RUT, despacho y facturación para tu tienda WooCommerce.</p>
+        <a class="hup-plugin__link" href="https://wordpress.org/plugins/hup-kit-ecommerce-chile/" target="_blank" rel="noopener noreferrer">Ver en WordPress.org<span class="dashicons dashicons-external" aria-hidden="true"></span><span class="screen-reader-text"> (se abre en una pestaña nueva)</span></a>
+      </div>
+    </article>
+  </li>
+  <li>
+    <article class="hup-plugin">
+      <div class="hup-plugin__icon" style="--hup-plugin:#15803d"><span class="dashicons dashicons-chart-line" aria-hidden="true"></span></div>
+      <div class="hup-plugin__text">
+        <h3 class="hup-plugin__name">HUP - Indicadores Económicos (Chile)</h3>
+        <p class="hup-plugin__desc">Publica UF, UTM, dólar y más con un shortcode.</p>
+        <a class="hup-plugin__link" href="https://wordpress.org/plugins/hup-indicadores-economicos-chile/" target="_blank" rel="noopener noreferrer">Ver en WordPress.org<span class="dashicons dashicons-external" aria-hidden="true"></span><span class="screen-reader-text"> (se abre en una pestaña nueva)</span></a>
+      </div>
+    </article>
+  </li>
+</ul>
+    </div></div>
+  </section>
+
+  <section class="hc-item">
+    <header><h3>Free vs Pro con el Pro activo</h3><code>.hup-fvp.is-pro</code></header>
+    <p class="hc-note">La misma tarjeta, con <code>'pro' =&gt; true</code>: aviso arriba, la columna Pro dice «Incluido» y no hay botón. Se muestra siempre: es el recordatorio de lo que trae el Pro.</p>
+    <div class="hc-demo hup-app"><div class="hc-pad">
+<section class="hup-card hup-fvp is-pro">
+<div class="hup-card__head"><h3 class="hup-card__title">Free vs Pro</h3></div>
+<div class="hup-card__body">
+<div class="hup-notice hup-notice--success"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span><p>Tienes el Pro activo: todo lo de la columna Pro está incluido.</p></div>
+<div class="hup-table-wrap"><table class="hup-table hup-fvp__table">
+<thead><tr><th scope="col">Función</th><th scope="col">Free</th><th scope="col" class="hup-fvp__pro">Pro</th></tr></thead>
+<tbody>
+<tr><th scope="row">Generar SEO de un producto a la vez</th><td><span class="hup-fvp__yes"><span class="dashicons dashicons-yes" aria-hidden="true"></span><span class="screen-reader-text">Incluido</span></span></td><td class="hup-fvp__pro"><span class="hup-fvp__yes"><span class="dashicons dashicons-yes" aria-hidden="true"></span>Incluido</span></td></tr>
+<tr><th scope="row">Generar SEO de muchos productos de una vez</th><td><span class="hup-fvp__no" aria-hidden="true">—</span><span class="screen-reader-text">No incluido</span></td><td class="hup-fvp__pro"><span class="hup-fvp__yes"><span class="dashicons dashicons-yes" aria-hidden="true"></span>Incluido</span></td></tr>
+<tr><th scope="row">Campos que se generan</th><td>Todos</td><td class="hup-fvp__pro">Los que elijas</td></tr>
+<tr><th scope="row">Páginas además de productos y entradas</th><td><span class="hup-fvp__no" aria-hidden="true">—</span><span class="screen-reader-text">No incluido</span></td><td class="hup-fvp__pro"><span class="hup-fvp__yes"><span class="dashicons dashicons-yes" aria-hidden="true"></span>Incluido</span></td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+    </div></div>
+  </section>
+
+  <section class="hc-item">
+    <header><h3>«PRO» en el menú de WordPress</h3><code>.hup-wp-menu-pro</code></header>
+    <p class="hc-note">Lo agrega el Pro a la etiqueta del Free en el menú de WordPress (no en el panel). Como el CSS de hup-ui solo se carga en la página del plugin, este es el único markup con estilo en línea permitido, siempre igual:</p>
+    <div class="hc-demo"><div class="hc-pad">
+<span class="hup-wp-menu-pro" style="color:#d9822b;font-weight:600">PRO</span>
     </div></div>
   </section>
 </div>

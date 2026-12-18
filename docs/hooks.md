@@ -110,6 +110,7 @@ add_filter( 'hupkec_admin_tabs', function ( array $tabs ) : array {
         'module'   => '',                 // módulo que la habilita; '' = siempre visible
         'callback' => 'miaddon_tab_licencia', // imprime el HTML del panel
         'order'    => 60,                 // menor = más arriba; propias 10-40 y Guía 90
+        'pro'      => true,               // opcional (desde 1.5.0): insignia PRO en el menú
     ];
     return $tabs;
 } );
@@ -124,12 +125,35 @@ El catálogo con el HTML de cada componente está en `hup-ui/componentes.html`.
 - **`desc`:** si la pestaña lo trae, el panel imprime la cabecera de sección
   (título + frase). Sin `desc`, la pestaña imprime su propia cabecera.
 - **URL:** cada pestaña se abre con `admin.php?page=hupkec-settings&tab={clave}`.
+- **`pro`** (desde 1.5.0): las secciones que agrega el Pro, incluida Licencia, llevan
+  `'pro' => true` y el menú les pone `<span class="hup-nav__pro">PRO</span>`.
+- **Máximo 7 secciones** contando las del addon (regla de hup-ui). «Más de HUP»
+  (clave `otros`) va siempre la última, tras un separador.
 
 Ganchos de compatibilidad que se conservan en el marcado (no dan estilo):
 `.hupkec-tab-btn[data-tab]` en el menú, `.hupkec-panel#tab-{clave}` (`.is-active`
 el visible), `.hupkec-hidden` para ocultar un botón, y en Inicio
 `.hupkec-module-row` › `.hupkec-module-label` + `.hupkec-module-checkbox[data-module]`.
 Los avisos se muestran con `HUP.toast( mensaje )` o `HUP.toast( mensaje, 'error' )`.
+
+### `hupkec_pro_estado` — filtro
+
+Desde la 1.5.0. Le dice al panel si el Pro está activo y cómo está su licencia. El
+Free no comprueba licencias: lo decide el Pro.
+
+```php
+add_filter( 'hupkec_pro_estado', function ( array $estado ) : array {
+    return [
+        'activo'   => true,
+        'licencia' => miaddon_licencia_valida(), // true, false o null
+    ];
+} );
+```
+
+Por defecto `[ 'activo' => false, 'licencia' => null ]`. Con `activo` el header pasa a
+«HUP - Kit Ecommerce Chile Pro» con la insignia `PRO`, y la tarjeta «Free vs Pro» de
+«Más de HUP» muestra la columna Pro como incluida. `licencia`: `true` muestra «Licencia
+activa», `false` «Sin licencia» y `null` ninguna de las dos.
 
 ### `hupkec_after_tab_{clave}` — acción
 

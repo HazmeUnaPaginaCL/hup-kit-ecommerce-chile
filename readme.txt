@@ -5,7 +5,7 @@ Requires at least: 6.0
 Tested up to: 7.1
 Requires Plugins: woocommerce
 Requires PHP: 8.2
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,12 @@ The optional Pro add-on provides a grid for assigning product images with drag a
 
 == Changelog ==
 
+= 1.5.0 =
+* Changed: the "Otros plugins HUP" section is now "Más de HUP". It starts with a Free vs Pro comparison and then lists the other free HUP plugins.
+* Admin: with the optional Pro add-on active, the header shows the Pro name, a PRO badge and the license status, and the Pro sections are marked PRO in the menu.
+* Developers: new `hupkec_pro_estado` filter, and `hupkec_admin_tabs` accepts `'pro' => true`.
+* Admin: updated to version 1.5.0 of the HUP admin design system.
+
 = 1.4.0 =
 * Changed: requires PHP 8.2 or later. Sites on an older PHP version keep 1.3.1 until they update PHP.
 * New: "Otros plugins HUP" section, listing the other free HUP plugins with a link to WordPress.org.
@@ -178,6 +184,9 @@ The optional Pro add-on provides a grid for assigning product images with drag a
 * HPOS compatible. Classic Checkout only.
 
 == Upgrade Notice ==
+
+= 1.5.0 =
+Panel changes only: "Otros plugins HUP" is now "Más de HUP". No settings change.
 
 = 1.4.0 =
 Requires PHP 8.2 or later. Check your PHP version before updating. No settings change.

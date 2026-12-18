@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class HUPKEC_Admin {
 
     /** Versión de hup-ui/ copiada en el plugin (ver hup-ui/CHANGELOG.md). */
-    const UI_VERSION = '1.4.0';
+    const UI_VERSION = '1.5.0';
 
     /** Color propio del plugin: SOLO el ícono del header (regla de hup-ui). Azul bandera de Chile. */
     const COLOR = '#0039a6';
@@ -278,10 +278,12 @@ class HUPKEC_Admin {
      *         'module'   => 'shipping',      // módulo que la habilita; vacío = siempre visible
      *         'callback' => callable,        // pinta el contenido del panel
      *         'order'    => 50,              // menor = más arriba
+     *         'pro'      => true,            // opcional: sección del Pro (insignia PRO en el menú)
      *     ]
      *
      * @since 1.1.0
      * @since 1.2.0 'icon' acepta una clase de Dashicons y se añade 'desc'.
+     * @since 1.5.0 'pro' marca las secciones que agrega el Pro.
      * @return array
      */
     private function get_tabs() {
@@ -311,10 +313,12 @@ class HUPKEC_Admin {
                 'desc'  => 'Cómo configurar el plugin y resolver los problemas más comunes.',
                 'callback' => [ $this, 'tab_guia' ], 'order' => 90, 'core' => true,
             ],
-            // Siempre la última, tras un separador (sanitize_tabs() la deja al final).
+            // «Más de HUP»: siempre la última, tras un separador (sanitize_tabs()
+            // la deja al final). La clave sigue siendo 'otros' (nombre hasta la 1.4.0)
+            // para no romper la URL ?tab=otros ni el gancho hupkec_after_tab_otros.
             'otros' => [
-                'label' => 'Otros plugins HUP', 'icon' => 'dashicons-admin-plugins', 'module' => '',
-                'desc'  => 'Más plugins gratuitos de HUP para tu sitio WordPress.',
+                'label' => 'Más de HUP', 'icon' => 'dashicons-admin-plugins', 'module' => '',
+                'desc'  => 'Lo que suma el Pro y otros plugins gratuitos de HUP.',
                 'callback' => [ $this, 'tab_otros' ], 'order' => 1000, 'core' => true,
             ],
         ];
@@ -365,6 +369,7 @@ class HUPKEC_Admin {
                 'module'   => ! empty( $tab['module'] ) ? sanitize_key( (string) $tab['module'] ) : '',
                 'callback' => $tab['callback'],
                 'order'    => isset( $tab['order'] ) ? (int) $tab['order'] : 50,
+                'pro'      => ! empty( $tab['pro'] ),
                 'core'     => false,
             ];
         }
@@ -384,7 +389,7 @@ class HUPKEC_Admin {
             return $a['order'] <=> $b['order'];
         } );
 
-        // «Otros plugins HUP» va última aunque un addon use un orden mayor.
+        // «Más de HUP» va última aunque un addon use un orden mayor.
         $otros = $clean['otros'];
         unset( $clean['otros'] );
         $clean['otros'] = $otros;
@@ -475,16 +480,22 @@ class HUPKEC_Admin {
 
         $tabs    = $this->get_tabs();
         $current = $this->current_tab( $tabs );
+        $pro     = self::pro_estado();
+        $nombre  = $pro['activo'] ? 'HUP - Kit Ecommerce Chile Pro' : 'HUP - Kit Ecommerce Chile';
         ?>
         <div class="wrap hupkec-wrap">
-            <h1 class="screen-reader-text">HUP - Kit Ecommerce Chile</h1>
+            <h1 class="screen-reader-text"><?php echo esc_html( $nombre ); ?></h1>
 
             <div class="hup-app" style="--hup-plugin:<?php echo esc_attr( self::COLOR ); ?>">
                 <header class="hup-header">
                     <div class="hup-header__icon"><span class="dashicons dashicons-cart" aria-hidden="true"></span></div>
                     <div class="hup-header__text">
-                        <h2 class="hup-header__title">HUP - Kit Ecommerce Chile <span class="hup-badge hup-badge--version">v<?php echo esc_html( HUPKEC_VERSION ); ?></span></h2>
-                        <p class="hup-header__desc">Regiones, comunas, despacho por comuna, RUT y facturación para tu tienda WooCommerce en Chile.</p>
+                        <h2 class="hup-header__title"><?php echo esc_html( $nombre ); ?> <span class="hup-badge hup-badge--version">v<?php echo esc_html( HUPKEC_VERSION ); ?></span><?php if ( $pro['activo'] ) : ?> <span class="hup-badge hup-badge--pro">PRO</span><?php if ( true === $pro['licencia'] ) : ?> <span class="hup-badge hup-badge--success hup-badge--dot">Licencia activa</span><?php elseif ( false === $pro['licencia'] ) : ?> <span class="hup-badge hup-badge--warning hup-badge--dot">Sin licencia</span><?php endif; ?><?php endif; ?></h2>
+                        <?php if ( $pro['activo'] ) : ?>
+                            <p class="hup-header__desc">Todo lo del Kit más etiquetas en PDF, seguimiento de envíos y costos y campos avanzados.</p>
+                        <?php else : ?>
+                            <p class="hup-header__desc">Regiones, comunas, despacho por comuna, RUT y facturación para tu tienda WooCommerce en Chile.</p>
+                        <?php endif; ?>
                     </div>
                     <div class="hup-header__support"><span class="dashicons dashicons-email-alt" aria-hidden="true"></span>¿Dudas o soporte? <a href="<?php echo esc_url( 'mailto:contacto@hazmeunapagina.cl' ); ?>">contacto@hazmeunapagina.cl</a></div>
                 </header>
@@ -510,7 +521,7 @@ class HUPKEC_Admin {
                                 ?>
                                 <?php if ( 'otros' === $key ) : ?><li class="hup-nav__sep" role="separator"></li><?php endif; ?>
                                 <li><a class="<?php echo esc_attr( $classes ); ?>" data-tab="<?php echo esc_attr( $key ); ?>" href="<?php echo esc_url( $this->tab_url( $key ) ); ?>"<?php echo $key === $current ? ' aria-current="page"' : ''; ?>>
-                                    <span class="dashicons <?php echo esc_attr( $tab['icon'] ); ?>" aria-hidden="true"></span><?php echo esc_html( $tab['label'] ); ?>
+                                    <span class="dashicons <?php echo esc_attr( $tab['icon'] ); ?>" aria-hidden="true"></span><?php echo esc_html( $tab['label'] ); ?><?php if ( ! empty( $tab['pro'] ) ) : ?><span class="hup-nav__pro">PRO</span><?php endif; ?>
                                 </a></li>
                             <?php endforeach; ?>
                         </ul>
@@ -601,8 +612,74 @@ class HUPKEC_Admin {
         return 'https://www.hazmeunapagina.cl/web/plugins/';
     }
 
-    /* ── OTROS PLUGINS HUP ──────────────────────────────── */
+    /**
+     * Estado del Pro: si está activo y cómo está su licencia.
+     *
+     * El Free no sabe nada de licencias: lo decide el Pro con el filtro
+     * 'hupkec_pro_estado'. Con 'licencia' en null el header muestra solo la
+     * insignia PRO (Pro sin sistema de licencia).
+     *
+     * @since 1.5.0
+     * @return array{activo:bool,licencia:bool|null}
+     */
+    public static function pro_estado() {
+        /**
+         * Estado del Pro para el panel.
+         *
+         * @since 1.5.0
+         * @param array $estado {
+         *     @type bool      $activo   true si el Pro está activo.
+         *     @type bool|null $licencia true = licencia activa, false = sin licencia,
+         *                               null = no mostrar el estado de la licencia.
+         * }
+         */
+        $estado = apply_filters( 'hupkec_pro_estado', [ 'activo' => false, 'licencia' => null ] );
+        $estado = is_array( $estado ) ? $estado : [];
+
+        $licencia = $estado['licencia'] ?? null;
+
+        return [
+            'activo'   => ! empty( $estado['activo'] ),
+            'licencia' => null === $licencia ? null : (bool) $licencia,
+        ];
+    }
+
+    /**
+     * Filas de la tarjeta «Free vs Pro»: función, celda Free, celda Pro.
+     *
+     * Lo que tienen los dos primero y lo del Pro después (regla de hup-ui).
+     *
+     * @since 1.5.0
+     * @return array
+     */
+    private function free_vs_pro_filas() {
+        return [
+            [ 'Regiones y comunas', true, true ],
+            [ 'RUT y datos de facturación', true, true ],
+            [ 'Despacho por comuna', true, true ],
+            [ 'Zonas de despacho', true, true ],
+            [ 'Editor de campos del checkout', true, true ],
+            [ 'Etiquetas de envío en PDF', false, true ],
+            [ 'Números de seguimiento', false, true ],
+            [ 'Costos de envío avanzados', false, true ],
+            [ 'Campos de checkout avanzados', false, true ],
+            [ 'Carga de imágenes de producto', false, true ],
+        ];
+    }
+
+    /* ── MÁS DE HUP ─────────────────────────────────────── */
     private function tab_otros() {
+        $fvp = include HUPKEC_PATH . 'hup-ui/free-vs-pro.php';
+        if ( is_callable( $fvp ) ) {
+            $fvp( [
+                'filas' => $this->free_vs_pro_filas(),
+                'pro'   => self::pro_estado()['activo'],
+                'url'   => $this->pro_url(),
+            ] );
+        }
+
+        echo '<div class="hup-group-label">Otros plugins HUP</div>';
+
         $render = include HUPKEC_PATH . 'hup-ui/otros-plugins.php';
         if ( is_callable( $render ) ) {
             $render( 'hup-kit-ecommerce-chile' );

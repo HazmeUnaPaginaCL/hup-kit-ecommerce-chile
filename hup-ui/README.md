@@ -2,7 +2,7 @@
 
 Sistema de diseño para los paneles de administración de los plugins HUP.
 
-Versión 1.4.0. El detalle de cada versión está en `CHANGELOG.md`. La copia
+Versión 1.5.0. El detalle de cada versión está en `CHANGELOG.md`. La copia
 maestra vive en `hup-kit-ecommerce-chile/.diseno-plugin/hup-ui/`.
 
 ## Uso en un plugin nuevo

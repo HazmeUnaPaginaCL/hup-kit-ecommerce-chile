@@ -1,4 +1,4 @@
-/* HUP Admin UI 1.4.0 — componentes.
+/* HUP Admin UI 1.5.0 — componentes.
    Requiere tokens.css (cárguelo antes, como dependencia).
    Todo vive dentro de .hup-app; prefijo .hup- para no chocar con WP ni otros plugins.
    NO editar por plugin: si falta algo, agréguelo aquí y suba la versión (ver CHANGELOG.md). */
@@ -54,7 +54,7 @@
 .hup-stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .hup-stack > * { min-width: 0; }
 @media (max-width: 1100px) { .hup-grid--aside, .hup-grid--2, .hup-grid--3 { grid-template-columns: minmax(0, 1fr); } }
-/* Separador del menú (antes de «Otros plugins HUP»): <li class="hup-nav__sep" role="separator"></li> */
+/* Separador del menú (antes de «Más de HUP»): <li class="hup-nav__sep" role="separator"></li> */
 .hup-nav__list .hup-nav__sep { height: 1px; margin: 8px 20px; background: var(--hup-border); }
 .hup-app--nav-dark .hup-nav__list .hup-nav__sep { background: rgba(255,255,255,.1); }
 @media (max-width: 782px) {
@@ -387,7 +387,7 @@
 .hup-checklist small { display: block; color: var(--hup-muted); font-size: 12px; }
 
 /* ===== 1.4.0 ===== */
-/* Otros plugins HUP (sección al final del menú). El HTML lo imprime hup-ui/otros-plugins.php. */
+/* Otros plugins HUP (grilla de la sección «Más de HUP»). El HTML lo imprime hup-ui/otros-plugins.php. */
 .hup-plugins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 @media (max-width: 960px) { .hup-plugins { grid-template-columns: minmax(0, 1fr); } }
 .hup-plugins > li { margin: 0; }
@@ -399,3 +399,19 @@
 .hup-app .hup-plugin__desc { margin: 0; font-size: 13px; color: var(--hup-muted); }
 .hup-plugin__link { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; }
 .hup-plugin__link .dashicons { font-size: 14px; width: 14px; height: 14px; }
+
+/* ===== 1.5.0 ===== */
+/* Sección del Pro en el menú lateral: <a class="hup-nav__item">…Licencia<span class="hup-nav__pro">PRO</span></a> */
+.hup-nav__pro { display: inline-flex; align-items: center; height: 18px; margin-left: auto; padding: 0 6px; border-radius: 9px; font-size: 10px; font-weight: 600; letter-spacing: .04em; line-height: 1; background: var(--hup-ink); color: #fff; }
+.hup-app--nav-dark .hup-nav__pro { background: var(--hup-nav-active-icon); color: var(--hup-nav-bg); }
+/* Tarjeta «Free vs Pro». El HTML lo imprime hup-ui/free-vs-pro.php. */
+.hup-fvp__table th[scope="row"] { font-size: 13px; font-weight: 500; color: var(--hup-ink); background: none; border-bottom: 1px solid #eceef2; white-space: normal; }
+.hup-fvp__table tr:last-child th[scope="row"] { border-bottom: 0; }
+.hup-fvp__table thead th:not(:first-child), .hup-fvp__table td { width: 120px; text-align: center; }
+.hup-fvp__table .hup-fvp__pro { background: var(--hup-primary-soft); }
+.hup-fvp__table thead .hup-fvp__pro { color: var(--hup-primary); }
+.hup-fvp__yes { display: inline-flex; align-items: center; gap: 2px; font-weight: 600; color: var(--hup-success); }
+.hup-fvp__yes .dashicons { font-size: 20px; width: 20px; height: 20px; }
+.hup-fvp__no { color: var(--hup-subtle); }
+.hup-fvp ~ .hup-group-label { margin-top: 8px; }
+@media (max-width: 782px) { .hup-fvp__table thead th:not(:first-child), .hup-fvp__table td { width: 64px; padding-left: 6px; padding-right: 6px; } }
