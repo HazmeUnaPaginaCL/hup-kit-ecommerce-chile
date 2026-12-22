@@ -93,10 +93,6 @@ Yes. The plugin integrates directly with WooCommerce and is compatible with any 
 
 Not yet. This version supports the classic (shortcode) Checkout only, and declares that incompatibility so WooCommerce can warn you. Block Checkout support is planned for a future release.
 
-= Can I manage missing product images in bulk? =
-
-The optional Pro add-on provides a grid for assigning product images with drag and drop and setting default images for products without a main image.
-
 == Screenshots ==
 
 1. Admin panel
@@ -106,6 +102,9 @@ The optional Pro add-on provides a grid for assigning product images with drag a
 5. Shipping zones with costs
 
 == Changelog ==
+
+= Unreleased =
+* Admin: Product Images is no longer listed as a Pro module on the Home screen or in the Free vs Pro comparison. It is now a separate HUP plugin.
 
 = 1.5.0 =
 * Changed: the "Otros plugins HUP" section is now "Más de HUP". It starts with a Free vs Pro comparison and then lists the other free HUP plugins.

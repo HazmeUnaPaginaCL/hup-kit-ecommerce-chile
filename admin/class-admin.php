@@ -663,7 +663,6 @@ class HUPKEC_Admin {
             [ 'Números de seguimiento', false, true ],
             [ 'Costos de envío avanzados', false, true ],
             [ 'Campos de checkout avanzados', false, true ],
-            [ 'Carga de imágenes de producto', false, true ],
         ];
     }
 
@@ -704,10 +703,6 @@ class HUPKEC_Admin {
             'labels' => [
                 'label' => 'Etiquetas PDF',
                 'desc'  => 'Arma e imprime una etiqueta en PDF con los datos del pedido y del cliente para pegar en el paquete. El diseño se configura con un constructor visual y es global para todos los pedidos.',
-            ],
-            'product_images' => [
-                'label' => 'Carga de imágenes',
-                'desc'  => 'Completa la imagen principal de los productos desde una cuadrícula de pendientes.',
             ],
         ];
     }
