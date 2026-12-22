@@ -5,7 +5,7 @@ Requires at least: 6.0
 Tested up to: 7.1
 Requires Plugins: woocommerce
 Requires PHP: 8.2
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,7 +103,7 @@ Not yet. This version supports the classic (shortcode) Checkout only, and declar
 
 == Changelog ==
 
-= Unreleased =
+= 1.5.1 =
 * Admin: Product Images is no longer listed as a Pro module on the Home screen or in the Free vs Pro comparison. It is now a separate HUP plugin.
 
 = 1.5.0 =
@@ -183,6 +183,9 @@ Not yet. This version supports the classic (shortcode) Checkout only, and declar
 * HPOS compatible. Classic Checkout only.
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+Panel text only: Product Images is no longer listed as a Pro module. No settings change.
 
 = 1.5.0 =
 Panel changes only: "Otros plugins HUP" is now "Más de HUP". No settings change.
